@@ -1,0 +1,49 @@
+# bench=dram_cas
+threads,ops,throughput_mops,avg_latency_ns
+1,100000,137.1659,7.3
+2,200000,266.6827,7.5
+4,400000,145.4214,27.5
+8,800000,360.9009,22.2
+# bench=dram_fetchadd
+threads,ops,throughput_mops,avg_latency_ns
+1,100000,72.7456,13.7
+2,200000,552.9414,3.6
+4,400000,1069.0556,3.7
+8,800000,147.9330,54.1
+# bench=cas
+threads,ops,throughput_mops,avg_latency_ns,cas_retries,accuracy_pct
+1,20000,0.0398,25123.1,0,100.0000
+2,40000,0.0702,28477.9,0,100.0000
+4,80000,0.0915,43700.7,0,100.0000
+8,160000,0.0944,84763.2,53,99.9831
+# bench=fetchadd
+threads,ops,throughput_mops,avg_latency_ns,accuracy_pct
+1,20000,0.0881,11344.6,100.0000
+2,40000,0.1393,14356.3,100.0000
+4,80000,0.1779,22489.1,99.9675
+8,160000,0.1852,43194.6,99.9644
+# bench=overlay
+threads,ops,inserts,throughput_mops,avg_latency_ns,collisions,load_pct
+1,2000,2000,0.0333,30014.3,0,3.1
+2,4000,4000,0.0001,14845466.6,3945412,6.1
+4,8000,8000,0.0001,63444313.4,23761708,12.2
+# bench=latency
+operation,size_bytes,avg_latency_ns,throughput_mbps
+write,8,104985.6,0.1
+read,8,8525.6,0.9
+write,64,799447.5,0.1
+read,64,8867.5,7.2
+write,256,3219749.1,0.1
+read,256,35531.0,7.2
+write,1024,17248559.1,0.1
+read,1024,178856.4,5.7
+write,4096,72768283.1,0.1
+read,4096,712853.1,5.7
+write,65536,1159541293.5,0.1
+read,65536,10781395.7,6.1
+write,262144,4631057735.8,0.1
+read,262144,45804848.8,5.7
+write,1048576,18521168487.4,0.1
+read,1048576,179500993.4,5.8
+cas_uncontended,8,33974.3,0
+fetchadd_uncontended,8,16682.4,0
